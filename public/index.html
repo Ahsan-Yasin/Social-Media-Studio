@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social Media Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">✈</div>
+      <div>
+        <div class="brand-name">Social Media Studio</div>
+        <div class="brand-sub">FlyRank · Backend AI Capstone</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="pill-group" id="platform-pills"></div>
+      <button id="demo-btn" class="btn btn-ghost" title="Seed a demo post, approve, schedule and publish in one click">Load demo campaign</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel ingest-panel" id="ingest-panel">
+      <div class="panel-head">
+        <h2>New post</h2>
+        <span class="hint">One blog post in → a full campaign out</span>
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="markdown">Paste Markdown</button>
+        <button class="tab" data-tab="url">Fetch a URL</button>
+      </div>
+      <div class="tab-pane active" id="pane-markdown">
+        <input id="post-title" class="input" type="text" placeholder="Post title" />
+        <textarea id="post-markdown" class="input textarea" placeholder="Paste your blog post in Markdown…"></textarea>
+      </div>
+      <div class="tab-pane" id="pane-url">
+        <input id="post-url" class="input" type="url" placeholder="https://example.com/blog-post" />
+      </div>
+      <div class="ingest-actions">
+        <button id="ingest-btn" class="btn btn-primary">
+          <span class="btn-icon">✦</span> Ingest &amp; generate variants
+        </button>
+        <span id="ingest-msg" class="msg"></span>
+      </div>
+    </section>
+
+    <section class="panel posts-panel">
+      <div class="panel-head">
+        <h2>Posts</h2>
+        <span class="hint">Source of truth for every variant</span>
+      </div>
+      <div id="posts-list" class="posts-list"></div>
+      <div id="posts-empty" class="empty">
+        <div class="empty-icon">📄</div>
+        <p>No posts yet. Paste a post above to start your first campaign.</p>
+      </div>
+    </section>
+
+    <section class="panel variants-panel" id="variants-panel">
+      <div class="panel-head">
+        <h2>Campaign <span class="muted" id="active-post-label"></span></h2>
+        <span class="hint">Each platform gets its own version, reviewed by a human</span>
+      </div>
+      <div id="variants-grid" class="variants-grid"></div>
+      <div id="variants-empty" class="empty">
+        <div class="empty-icon">🎭</div>
+        <p>Select a post to see its platform variants.</p>
+      </div>
+    </section>
+
+    <section class="panel schedules-panel">
+      <div class="panel-head">
+        <h2>Schedules</h2>
+        <span class="hint">The durable worker publishes each approved variant once</span>
+      </div>
+      <div id="schedules-table"></div>
+      <div id="schedules-empty" class="empty">
+        <div class="empty-icon">⏱</div>
+        <p>Nothing scheduled yet.</p>
+      </div>
+    </section>
+
+    <section class="panel history-panel">
+      <div class="panel-head">
+        <h2>Publish history</h2>
+        <span class="hint">Every attempt, visible, with its result</span>
+      </div>
+      <div id="history-table"></div>
+      <div id="history-empty" class="empty">
+        <div class="empty-icon">📜</div>
+        <p>No publish attempts yet.</p>
+      </div>
+    </section>
+
+    <section class="panel outbox-panel">
+      <div class="panel-head">
+        <h2>Mock outbox</h2>
+        <span class="hint">What the mock adapters <em>would</em> have posted</span>
+      </div>
+      <div id="outbox-list" class="outbox-list"></div>
+      <div id="outbox-empty" class="empty">
+        <div class="empty-icon">🗃</div>
+        <p>No mock posts yet. Telegram can be flipped to mock in config.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modal-title">Schedule</h3>
+        <button id="modal-close" class="btn btn-icon">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
