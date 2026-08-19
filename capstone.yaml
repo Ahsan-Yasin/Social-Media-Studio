@@ -1,0 +1,17 @@
+run: npm install && npm start
+seed: npm run seed
+test: npm test
+base_url: http://localhost:3000
+endpoints:
+  - POST /api/posts
+  - GET /api/posts/:id
+  - POST /api/posts/:id/variants
+  - PATCH /api/variants/:id
+  - POST /api/variants/:id/approve
+  - POST /api/variants/:id/reject
+  - POST /api/variants/:id/schedule
+  - GET /api/schedules
+  - POST /api/schedules/:id/publish
+  - GET /api/publish-history
+  - GET /api/mock-outbox
+  - GET /health
